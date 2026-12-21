@@ -1,0 +1,108 @@
+body{background:#101213}
+body:has(dialog[open]){overflow:hidden}
+.banner{background:linear-gradient(90deg,#0b0e10 2%,#0b0f12da 30%,#0b0e1033 85%),linear-gradient(0deg,#101213 0%,transparent 65%),var(--scene) 55% 46%/cover;padding:clamp(47px,5vw,86px) 0 56px}
+.wiki{--scene:url(assets/salvage.webp)}
+.forum{--scene:url(assets/city.webp)}
+h1{font-size:clamp(54px,6vw,96px);text-transform:uppercase;margin:0 0 18px}
+.banner p{color:#eee;max-width:42ch;font-size:clamp(16px,1.4vw,21px);line-height:1.42;text-shadow:0 2px 10px black}
+.content{padding-bottom:80px;min-height:60vh}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:35px}
+.tools button,#more,#refresh,.meta,h3,aside h2,small,dt,.card strong,.topic strong,.empty h3,form label,#groups button,.keycard{font:700 18px/1.15 var(--normal);letter-spacing:1px;text-transform:uppercase}
+.tools>button{padding-inline:24px;height:52px}
+#reset,#more{border:1px solid var(--line)}
+button:not(.cta):hover,.rules a:hover{color:var(--hot)}
+input,textarea,select{font:16px/1.4 Arial,sans-serif;color:var(--fg);background:#1b1e20;border:1px solid #41464a;padding:0 16px;height:52px;min-width:0;border-radius:2px}
+input::placeholder,textarea::placeholder{color:#b6babc}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--hot);outline-offset:1px}
+select{cursor:pointer;min-width:165px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;padding-left:47px}
+.search:before,.search:after{position:absolute;content:"";pointer-events:none}
+.search:before{left:17px;top:15px;border:2px solid #ccc;width:13px;height:13px;border-radius:50%}
+.search:after{left:30px;top:32px;background:#ccc;width:8px;height:2px;transform:rotate(45deg)}
+.index{display:grid;grid-template-columns:192px minmax(0,1fr);gap:clamp(24px,3vw,60px)}
+aside h2,.meta{font-size:15px;letter-spacing:1.8px;color:#b3babc;display:flex;align-items:center;justify-content:space-between;min-height:38px;margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:9px}
+#groups{display:grid;gap:3px}
+#groups button{color:#c6cacc;min-height:43px;padding:10px 14px;white-space:nowrap;border-left:3px solid transparent;font-size:17px}
+#groups button:hover{background:#24292d;color:white}
+#groups [aria-pressed=true]{border-color:var(--hot);background:#ff682c1c;color:var(--hot)}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(198px,100%),1fr));gap:15px}
+.card,.topic,.empty{display:block;background:#191c1e;border:1px solid #ffffff24;padding:17px;position:relative}
+.card{--tier:white;border-bottom:3px solid var(--tier);background:linear-gradient(0deg,#181b1d 27%,transparent),radial-gradient(ellipse at center,color-mix(in srgb,var(--tier) 13%,transparent),transparent 75%),#191c1e}
+small,.meta,#refresh{font-size:14px;letter-spacing:1.2px}
+.card small,.topic small,.forum dialog small{display:block;color:var(--tier,var(--hot));line-height:1.25}
+.card strong,.topic strong{display:block;font-size:22px;letter-spacing:.55px;margin:2px 0 6px}
+.card p,.topic p,.rules p,form p{font-size:14px;line-height:1.5;color:#b4bbbf}
+.card:hover,.topic:hover{border-color:var(--hot)}
+.art{width:100%;height:120px;display:grid;place-items:center;position:relative;isolation:isolate}
+.art:before{position:absolute;content:"";inset:6px 0;z-index:-1;background:linear-gradient(90deg,#ffffff0c 1px,transparent 1px),linear-gradient(#ffffff0c 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse,black 42%,transparent 78%)}
+.glyph{background-repeat:no-repeat;filter:drop-shadow(2px 7px 4px #0009);transition:transform .2s}
+.card:hover .glyph{transform:scale(1.05)}
+.keycard,.symbol{color:var(--tier);filter:drop-shadow(0 5px 4px #0009)}
+.keycard{font-size:24px;text-align:right;background:linear-gradient(#17191b 14%,currentColor 14% 28%,transparent 28%),linear-gradient(90deg,#ebc47b,#ffebb2) 11px 29px/17px 12px no-repeat,#17191b;width:90px;height:56px;border:2px solid currentColor;padding:21px 9px 0;transform:rotate(-9deg);border-radius:5px}
+.symbol svg{width:84px;height:72px;stroke-width:1.6;fill:color-mix(in srgb,var(--tier) 12%,transparent)}
+dialog{width:min(92%,760px);max-height:89dvh;padding:0;overflow:auto;background:#181c1e;border-top:3px solid var(--hot)}
+#detail,form{padding:clamp(20px,3.8vw,45px);overflow-wrap:anywhere;position:relative}
+.close{position:absolute;right:10px;top:10px;width:42px;height:42px;text-align:center;background:#292e31;font:28px/1 Arial,sans-serif;z-index:2}
+dialog h2{font:400 clamp(33px,4vw,48px)/1.15 var(--display);letter-spacing:.3px;text-transform:uppercase;margin:0 0 12px;padding-right:18px}
+dialog .label{color:var(--tier,var(--hot));font-size:14px;line-height:1.4;margin:0 24px 10px 0}
+.topItem{display:grid;grid-template-columns:35% 1fr;gap:20px;align-items:center;margin-bottom:24px}
+.topItem .art{height:158px;background:#101416}
+dialog p{font-size:16px;line-height:1.5}
+dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:2px}
+dl div{padding:12px;background:#262b2e}
+dt{font-size:13px;color:#bbc1c6}
+dd{margin:6px 0 0;font:700 23px/1 var(--normal)}
+.block{border-bottom:1px solid var(--line);padding:18px 0}
+h3{font-size:18px;margin-bottom:9px;line-height:1.35}
+.chip{display:inline-block;background:#282e31;padding:7px 11px;margin:1px 6px 5px 0;font-size:15px;line-height:1.4}
+a.chip{color:#ffab86}
+a.chip:hover{background:var(--hot);color:var(--ink)}
+dialog .link,.empty .link{color:var(--hot);margin:24px 0 0;display:inline-flex}
+#topics{display:grid;gap:10px}
+.topic{padding:23px;overflow-wrap:anywhere}
+.topic strong{font-size:26px;margin-block:9px;text-transform:none}
+.empty{grid-column:1/-1;padding:clamp(24px,5vw,62px);text-align:center;background:linear-gradient(90deg,#171a1cf2,#121619c9),url(assets/gym.webp) center/cover}
+.empty h3{font-size:28px}
+.rules{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.rules a{display:block;margin-top:14px;font-size:14px;color:#ffab86}
+#more{padding:12px;margin-top:12px}
+form label{display:block;margin:16px 0}
+form input,form textarea,form select{margin-top:8px;display:block;width:100%}
+form textarea{height:auto;padding:13px;resize:vertical}
+.forum dialog .cta{margin:22px 0 6px;display:inline-flex}
+.messageBody{white-space:pre-wrap;margin:14px 0 5px;color:var(--fg)}
+#thread h3,#thread small{margin:20px 0 12px;border-top:1px solid var(--line);padding-top:20px}
+#thread h3+small{border:0;padding-top:0}
+@media(max-width:1050px){
+.index{grid-template-columns:minmax(0,1fr);gap:18px}
+aside h2{display:none}
+#groups{display:flex;overflow-x:auto;padding:4px}
+#groups button{background:#1a1e20}
+.tools{margin-bottom:15px}
+.rules{margin:8px 0 0;padding-top:10px}
+.rules h3{display:none}
+.rules a{margin-top:5px}
+}
+@media(max-width:760px){
+.bar,.wrap{width:92%}
+.search{flex:1 0 100%}
+.tools{gap:7px}
+.tools select{min-width:0;flex:1;padding-inline:7px;font-size:14px}
+.tools>button{padding-inline:12px;font-size:16px}
+#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.card{padding:12px}
+.card strong{font-size:19px}
+.card small{font-size:12px;letter-spacing:.45px}
+.card p{font-size:13px}
+.banner{padding-block:40px 34px}
+.banner h1{font-size:clamp(35px,9.6vw,60px)}
+.art{height:90px}
+.topItem{grid-template-columns:1fr;gap:18px}
+.topItem .art{height:130px;max-width:255px;margin-inline:auto}
+dialog h2{font-size:31px}
+dl div{padding:10px 7px}
+dd{font-size:20px}
+.forum .label{font-size:13px;letter-spacing:1.5px}
+.meta{font-size:13px}
+}

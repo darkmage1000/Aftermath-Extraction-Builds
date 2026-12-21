@@ -20,7 +20,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target)) setMenu(false
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && nav.classList.contains('active')){setMenu(false);menu.focus()}
 });
-const sections = all('nav a').map(link=>[link,one(link.hash)]);
+const sections = all('nav a[href^="#"]').map(link=>[link,one(link.hash)]);
 function highlight(){
   let selected=sections[0][0];
   for (const [link,section] of sections) if(section.getBoundingClientRect().top<innerHeight*.34)selected=link;

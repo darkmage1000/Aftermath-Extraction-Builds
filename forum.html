@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community forum | Aftermath-Extraction</title>
+<meta name="description" content="Report a glitch, suggest a change or ask other Aftermath-Extraction players for help.">
+<meta name="theme-color" content="#101112">
+<meta property="og:title" content="Community forum | Aftermath-Extraction">
+<meta property="og:image" content="https://darkmage1000.github.io/Aftermath-Extraction-Builds/assets/cover.jpg">
+<link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/anton.woff2">
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="community.css">
+<script src="community.js" defer></script><script src="forum.js" defer></script>
+</head>
+<body class="forum">
+<header><div class="bar">
+<a class="brand" href="./"><img width="51" height="46" src="assets/mark.svg" alt=""><span>AFTERMATH<small>EXTRACTION</small></span></a>
+<nav id="nav" aria-label="Main"><a href="./">Overview</a><a href="trailers.html">Trailers</a><a href="wiki.html">Item wiki</a><a href="forum.html" aria-current="page">Forum</a></nav>
+<div class="right"><a class="cta slim" href="https://github.com/darkmage1000/Aftermath-Extraction-Builds/releases/latest">Play free ↗</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><b></b><b></b><b></b></button></div>
+</div></header>
+<main>
+<div class="banner"><div class="wrap">
+<div class="label">Aftermath-Extraction &nbsp; / &nbsp; Playtest</div>
+<h1>Community forum</h1>
+<p>Found a bug? Have an idea? Talk it over with other players.</p>
+</div></div>
+<div class="wrap content">
+<noscript>Turn on JavaScript to load this page. <a href="https://github.com/darkmage1000/Aftermath-Extraction-Builds/issues">Visit the public forum on GitHub ↗</a></noscript>
+<div class="tools">
+<label class="search"><input type="search" id="query" placeholder="Search topics or authors…" aria-label="Search topics" maxlength="100"></label>
+<select id="state" aria-label="Thread status"><option value="">Any status</option><option value="open">Open</option><option value="closed">Closed</option></select>
+<button id="new" class="cta">+ New topic</button></div>
+<div class="index"><aside><h2>Boards</h2><div id="groups"></div>
+<div class="rules"><h3>Posting here</h3><p>Anyone can read. Sign in to GitHub to publish a topic or reply. Keep personal details, invite codes and saves off the board.</p>
+<a href="https://github.com/darkmage1000/Aftermath-Extraction-Builds/issues">Open on GitHub ↗</a></div></aside>
+<section aria-label="Forum topics"><div class="meta"><span id="count" role="status">Loading topics…</span><button id="refresh">Refresh ↻</button></div>
+<div id="topics"></div><button id="more" hidden>Load older topics</button>
+</section></div>
+<dialog id="composer" aria-labelledby="newtitle"><form>
+<button type="button" class="close" aria-label="Close">×</button><div class="label">Public post</div><h2 id="newtitle">New topic</h2>
+<label>Board<select id="board"></select></label>
+<label>Title<input id="subject" required maxlength="100" placeholder="Summarize your topic"></label>
+<label>Message<textarea id="body" required rows="6" maxlength="900"></textarea></label>
+<p>You’ll review this on GitHub before posting. This draft travels in the link. Leave out private details.</p>
+<button type="submit" class="cta">Review on GitHub ↗</button>
+</form></dialog>
+<dialog id="thread" aria-labelledby="name"><div id="detail"></div></dialog>
+</div>
+</main>
+<footer><div class="wrap"><a href="./" class="link">← Game site</a><a href="wiki.html" class="link">Item wiki →</a></div></footer>
+</body></html>
