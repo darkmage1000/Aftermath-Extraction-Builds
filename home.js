@@ -94,7 +94,7 @@ all('[data-beast]').forEach(button=>button.onclick=()=>{
   one('.portrait h3').textContent=attack;
   one('.portrait p').textContent=tip;
 });
-const movies={giants:'Giants of Hollow Basin',renewal:'Search as You Go',cinder:'Cinder Works'};
+const movies={'field-kit':'Field Kit',workshop:'The Workshop',giants:'Giants of Hollow Basin',renewal:'Search as You Go',cinder:'Cinder Works'};
 for(const link of all('[data-film]'))link.onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();
