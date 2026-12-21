@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollow Basin | Aftermath-Extraction</title>
+<meta name="description" content="Scout the districts of Hollow Basin, from Kiln Town to West Heights.">
+<meta name="theme-color" content="#0d1012">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://darkmage1000.github.io/Aftermath-Extraction-Builds/basin.html">
+<meta property="og:title" content="Aftermath-Extraction — Hollow Basin">
+<meta property="og:description" content="Scout the districts of Hollow Basin, from Kiln Town to West Heights.">
+<meta property="og:image" content="https://darkmage1000.github.io/Aftermath-Extraction-Builds/basin.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./" class="brand"><i></i>AFTERMATH<span>EXTRACTION</span></a><a class="play" href="https://github.com/darkmage1000/Aftermath-Extraction-Builds/releases/latest">Play on PC ↗</a></header>
+<main>
+<section>
+<video playsinline controls preload="none" poster="basin.jpg" src="basin.mp4" aria-label="Hollow Basin gameplay trailer"><a href="basin.mp4">Download trailer</a></video>
+<div class="meta">GAMEPLAY TRAILER &nbsp; / &nbsp; 1:20</div>
+<h1>Hollow Basin</h1><p>Scout the districts of Hollow Basin, from Kiln Town to West Heights.</p>
+<div class="actions"><button type="button" id="share"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg>Share</button><a href="basin.mp4" download="Aftermath-Extraction-basin.mp4">Save MP4 · 18.8 MB</a></div>
+<div id="status" role="status"></div>
+</section>
+<aside><h2>More trailers</h2><div class="list"><a class="clip" href="index.html"><div><img src="giants.jpg" alt=""><span>3:00</span></div><h3>Giants of Hollow Basin</h3></a><a class="clip" href="renewal.html"><div><img src="renewal.jpg" alt=""><span>1:01</span></div><h3>Search as You Go</h3></a><a class="clip" href="cinder.html"><div><img src="cinder.jpg" alt=""><span>0:53</span></div><h3>Cinder Works</h3></a><a class="clip" href="streets.html"><div><img src="streets.jpg" alt=""><span>0:44</span></div><h3>Street Level</h3></a><a class="clip" href="heights.html"><div><img src="heights.jpg" alt=""><span>1:04</span></div><h3>High Ground</h3></a><a class="clip" href="watch.html"><div><img src="watch.jpg" alt=""><span>2:30</span></div><h3>First Watch</h3></a></div></aside>
+</main>
+<script>
+const share=document.getElementById('share');
+share.onclick=async()=>{
+ const url='https://darkmage1000.github.io/Aftermath-Extraction-Builds/basin.html';
+ if(navigator.share){try{await navigator.share({title:document.title,url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);document.getElementById('status').textContent='Link copied'}catch{prompt('Copy this trailer link',url)}
+};
+</script>
+</body></html>
