@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive raid maps | Aftermath-Extraction</title>
+<meta name="description" content="Plan your route through Hollow Basin, Cinder Works, Bellwater Docks and Rimefall Range. Filter by loot, extraction, door or monster.">
+<meta name="theme-color" content="#101112">
+<meta property="og:title" content="Interactive raid maps | Aftermath-Extraction">
+<meta property="og:image" content="https://darkmage1000.github.io/Aftermath-Extraction-Builds/rimefall.jpg">
+<link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/anton.woff2">
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="community.css">
+<script src="community.js" defer></script><script src="maps.js" defer></script>
+<link rel="stylesheet" href="maps.css"></head>
+<body class="atlas">
+<header><div class="bar">
+<a class="brand" href="./"><img width="51" height="46" src="assets/mark.svg" alt=""><span>AFTERMATH<small>EXTRACTION</small></span></a>
+<nav id="nav" aria-label="Main"><a href="./">Overview</a><a href="maps.html" aria-current="page">Maps</a><a href="rimefall.html">Trailers</a><a href="fieldwork.html">Quests</a><a href="wiki.html">Item wiki</a><a href="forum.html">Forum</a></nav>
+<div class="right"><a class="cta slim" href="https://github.com/darkmage1000/Aftermath-Extraction-Builds/releases/latest">Play free ↗</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><b></b><b></b><b></b></button></div>
+</div></header>
+<main>
+<h1 class="sr">Interactive raid maps</h1>
+<div class="maps" aria-label="Raid map">
+<button data-id="basin"><span>01</span>Hollow Basin</button>
+<button data-id="works"><span>02</span>Cinder Works</button>
+<button data-id="docks"><span>03</span>Bellwater Docks</button>
+<button data-id="ridge"><span>04</span>Rimefall Range</button></div>
+<div class="workspace">
+<div class="searchbar"><label class="search"><input type="search" id="query" aria-label="Search the map" placeholder="Search loot, monsters, keys…"></label><button id="filter" aria-expanded="false" aria-controls="sidebar">Filters</button></div>
+<aside id="sidebar" aria-label="Map controls">
+<div class="head"><b>Map layers</b><button id="reset">Reset</button></div>
+<div id="layers"></div>
+<div class="pickers">
+<label>Loot<select id="loot"></select></label>
+<label>Monster<select id="monster"></select></label>
+<label>District<select id="district"></select></label>
+</div>
+<div class="head"><b id="total" role="status"></b><button id="viewall">Fit results</button></div>
+<div id="results"></div>
+<div class="note">Scout data · v0.2.15<br>Monster pins show possible encounters. Packs roam and container contents vary.</div>
+<a class="job" id="quests" href="fieldwork.html">Fieldwork quests ↗</a>
+</aside>
+<section id="plot" aria-label="Interactive map">
+<div class="top"><select id="op" aria-label="Raid variant"></select><select id="floor" aria-label="Floor"></select><button id="share">Share</button></div>
+<div id="view" tabindex="0" role="region" aria-label="Raid map. Drag to move, pinch or use plus and minus to zoom. Use the search results to select a point.">
+<canvas aria-hidden="true"></canvas><div id="pins"></div></div>
+<div id="zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button aria-label="Reset view" title="Reset view">⛶</button></div>
+<span class="north" aria-hidden="true">N</span><div id="scale"></div>
+<div id="help" role="status">Loading map…</div>
+<section id="pop" hidden aria-label="Map details"><button id="close" aria-label="Close details">×</button><div id="detail"></div></section>
+<div id="toast" role="status" hidden></div>
+</section>
+</div></main>
+<noscript>Enable JavaScript to use the raid maps.</noscript>
+</body></html>

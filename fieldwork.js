@@ -20,6 +20,7 @@ function applyJobs(){
  for(const [key,input] of [['map',mapChoice],['trader',trader],['q',term]]){
   if(input.value)url.searchParams.set(key,input.value);else url.searchParams.delete(key);
  }
+ document.querySelector('#jobAtlas').href='maps.html'+(mapChoice.value?'?map='+['basin','works','docks','ridge'][mapChoice.value]:'');
  history.replaceState(null,'',url);
 }
 const params=new URLSearchParams(location.search);

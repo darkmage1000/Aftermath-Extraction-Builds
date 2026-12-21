@@ -199,3 +199,5 @@ dialog.compact{width:min(535px,93%)}
 #nav{overflow-y:auto;max-height:calc(100svh - var(--header))}
 @media(min-width:881px) and (max-width:1200px){#nav{gap:12px}#nav a{letter-spacing:.75px;font-size:15px}}
 @media(max-width:680px){.job-call{align-items:flex-start;flex-direction:column;gap:16px;padding:22px}.caption{font-size:clamp(26px,7.8vw,38px)}.actions .cta.outline{font-size:clamp(12px,3.35vw,16px);letter-spacing:.7px;gap:6px;padding-inline:4px}.info .link{margin-top:14px}}
+
+.atlas-enter{width:fit-content;margin:-6px 0 24px}.atlas-enter:hover{color:white}.map-actions{display:flex;flex-wrap:wrap;gap:0 24px}

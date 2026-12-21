@@ -71,7 +71,7 @@ const maps=[
 ];
 all('[data-map]').forEach(button=>button.onclick=()=>{
   const map=maps[button.dataset.map];
-  openPanel('<div class="cycle"><img alt=""><button aria-label="Previous screenshot">'+icon('next')+'</button><button aria-label="Next screenshot">'+icon('next')+'</button></div><div class="info"><div class="label" aria-live="polite"></div><h2>'+map.name+'</h2><p>'+map.description+'</p><a class="link" href="'+map.film+'.html">Watch gameplay '+icon('arrow')+'</a><a class="link" href="fieldwork.html?map='+button.dataset.map+'">View five quests '+icon('arrow')+'</a></div>',map.name);
+  openPanel('<div class="cycle"><img alt=""><button aria-label="Previous screenshot">'+icon('next')+'</button><button aria-label="Next screenshot">'+icon('next')+'</button></div><div class="info"><div class="label" aria-live="polite"></div><h2>'+map.name+'</h2><p>'+map.description+'</p><div class="map-actions"><a class="link" href="maps.html?map='+['basin','works','docks','ridge'][button.dataset.map]+'">Interactive map '+icon('arrow')+'</a><a class="link" href="'+map.film+'.html">Watch gameplay '+icon('arrow')+'</a><a class="link" href="fieldwork.html?map='+button.dataset.map+'">View five quests '+icon('arrow')+'</a></div></div>',map.name);
   let i=0;
   const show=delta=>{
     i=(i+delta+map.images.length)%map.images.length;
