@@ -5,11 +5,11 @@
 <title>Aftermath-Extraction | Free PC Playtest</title>
 <meta name="description" content="Take a solo raid or team up with up to three friends in Aftermath-Extraction, a third-person PvE extraction shooter. Watch gameplay and join the free Windows playtest.">
 <meta name="theme-color" content="#101111">
-<meta property="og:title" content="Aftermath-Extraction"><meta property="og:description" content="Hunt the giants of Hollow Basin. Raid Cinder Works. Make it back to Shelter 07. Play solo or with up to three friends on PC.">
+<meta property="og:title" content="Aftermath-Extraction"><meta property="og:description" content="Raid four maps, from the streets of Hollow Basin to the peaks of Rimefall Range. Play solo or with up to three friends on PC.">
 <meta property="og:image" content="https://darkmage1000.github.io/Aftermath-Extraction-Builds/assets/cover.jpg">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/anton.woff2">
-<link rel="stylesheet" href="home.css?community=1"><script src="home.js?community=1" defer></script>
+<link rel="stylesheet" href="home.css?v=215"><script src="home.js?v=215" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="icons"><defs>
@@ -24,7 +24,7 @@
 <header>
 <div class="bar">
 <a class="brand" href="#home" aria-label="Aftermath-Extraction home"><img width="51" height="46" src="assets/mark.svg" alt=""><span>AFTERMATH<small>EXTRACTION</small></span></a>
-<nav id="nav" aria-label="Main"><a href="#home" aria-current="location">Overview</a><a href="#world">World</a><a href="#giants">Giants</a><a href="#media">Media</a><a href="#faq">FAQ</a><a href="wiki.html">Item wiki</a><a href="forum.html">Forum</a></nav>
+<nav id="nav" aria-label="Main"><a href="#home" aria-current="location">Overview</a><a href="#world">World</a><a href="#giants">Giants</a><a href="#media">Media</a><a href="fieldwork.html">Quests</a><a href="wiki.html">Item wiki</a><a href="forum.html">Forum</a></nav>
 <div class="right"><a href="#install" class="cta slim" data-install><svg><use href="#win"/></svg>Play free</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><b></b><b></b><b></b></button></div>
 </div>
 </header>
@@ -33,25 +33,28 @@
 <div class="scene" aria-hidden="true"><img src="assets/invasion.webp" alt="" fetchpriority="high"></div>
 <div class="wrap hero">
 <div class="message">
-<a class="live" href="https://github.com/darkmage1000/Aftermath-Extraction-Builds/releases/latest"><i></i> Public playtest live <span></span><b data-version>v0.2.14</b></a>
+<a class="live" href="https://github.com/darkmage1000/Aftermath-Extraction-Builds/releases/latest"><i></i> Public playtest live <span></span><b data-version>v0.2.15</b></a>
 <h1 aria-label="Aftermath Extraction"><svg viewBox="0 0 640 178" aria-hidden="true">
 <defs><filter id="worn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".25 .42" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -5 -4 -4 0 8.92" result="a"/><feComposite operator="in" in="SourceGraphic" in2="a"/></filter></defs>
 <text x="0" y="156" textLength="638" lengthAdjust="spacingAndGlyphs" filter="url(#worn)" fill="#f5f2e9">AFTERMATH</text></svg>
 <span><i></i>EXTRACTION<i></i></span></h1>
-<p class="lead">Venture above ground, hunt alien giants, and bring the spoils back to Shelter 07. Go solo or take your squad.</p>
+<p class="lead">Hunt alien giants across four maps and bring the spoils back to Shelter 07. Now deploying to Rimefall Range.</p>
 <div class="actions"><a class="cta" href="#install" data-install><svg><use href="#win"/></svg>Download for PC</a>
-<a href="trailers.html" class="cta outline" data-film="giants"><svg><use href="#play"/></svg>Watch trailer</a></div>
+<a href="rimefall.html" class="cta outline" data-film="rimefall"><svg><use href="#play"/></svg>Watch Rimefall</a></div>
 </div>
 <div class="base"><div class="facts"><span><svg><use href="#people"/></svg>1–4 players</span><span><svg><use href="#aim"/></svg>PvE extraction shooter</span></div>
 <div class="slides" aria-label="Featured images"><span id="slide-title" aria-live="polite">01</span><div id="segments"></div><button aria-label="Previous image" id="left"><svg><use href="#next"/></svg></button><button aria-label="Next image" id="right"><svg><use href="#next"/></svg></button></div></div>
 </div>
 </section>
 <section id="world" class="wrap section">
-<div class="sectionhead"><div><div class="label">The world</div><h2>Raid locations</h2></div><p>Humanity survived the invasion underground. Every supply run takes you back into the territory of the creatures left behind.</p></div>
+<div class="sectionhead"><div><div class="label">The world</div><h2>Raid locations</h2></div><p>Choose your next run. Each map has five Fieldwork jobs, hidden puzzle vaults and a keyed escape hatch.</p></div>
 <div class="locations">
 <button class="place" data-map="0" aria-label="Explore Hollow Basin"><img src="assets/hollow.webp" loading="lazy" alt="An urban street lined with autumn trees beneath the alien fleet"><span class="number">01 &nbsp;/&nbsp; Surface</span><span class="caption">Hollow Basin</span><svg><use href="#arrow"/></svg></button>
 <button class="place" data-map="1" aria-label="Explore Cinder Works"><img src="assets/works.webp" loading="lazy" alt="An open furnace inside a factory crossed by catwalks"><span class="number">02 &nbsp;/&nbsp; Interior</span><span class="caption">Cinder Works</span><svg><use href="#arrow"/></svg></button>
+<button class="place" data-map="2" aria-label="Explore Bellwater Docks"><img src="assets/bellwater.webp" loading="lazy" alt="Cranes and dry docks at Bellwater"><span class="number">03 &nbsp;/&nbsp; Waterfront</span><span class="caption">Bellwater Docks</span><svg><use href="#arrow"/></svg></button>
+<button class="place" data-map="3" aria-label="Explore Rimefall Range"><img src="assets/skywatch.webp" loading="lazy" alt="The Skywatch dish above the snow line"><span class="number">04 &nbsp;/&nbsp; Highlands</span><span class="caption">Rimefall Range</span><svg><use href="#arrow"/></svg></button>
 </div>
+<a class="job-call" href="fieldwork.html"><div><span class="label">New in Shelter 07</span><h3>20 Fieldwork quests</h3></div><span class="link">Find a job by map or trader <svg><use href="#arrow"/></svg></span></a>
 </section>
 <section id="giants" class="dark"><div class="wrap section">
 <div class="sectionhead"><div><div class="label">Field guide</div><h2>Hunt the giants</h2></div><p>Break their armor to weaken attacks and expose a target. Search each severed part for salvage before you move on.</p></div>
@@ -59,24 +62,27 @@
 <button aria-pressed="true" data-beast="0"><span>01</span>Drumback<svg><use href="#arrow"/></svg></button>
 <button aria-pressed="false" data-beast="1"><span>02</span>Spirejaw<svg><use href="#arrow"/></svg></button>
 <button aria-pressed="false" data-beast="2"><span>03</span>Veilray<svg><use href="#arrow"/></svg></button>
+<button aria-pressed="false" data-beast="3"><span>04</span>Shipbreaker<svg><use href="#arrow"/></svg></button>
 </div><div class="portrait" aria-live="polite"><img src="assets/drumback.webp" loading="lazy" alt="Drumback"><div><h3>Ground slam</h3><p>Stay out of reach of its slam. Heavy rounds can shatter the armored drums on either side of its jaws.</p></div></div></div>
 </div></section>
-<section id="media" class="wrap section"><div class="sectionhead"><div><div class="label">In-game footage</div><h2>Gameplay trailers</h2></div><a href="field-kit.html" class="link">All nine trailers <svg><use href="#arrow"/></svg></a></div>
+<section id="media" class="wrap section"><div class="sectionhead"><div><div class="label">In-game footage</div><h2>Gameplay trailers</h2></div><a href="rimefall.html" class="link">All ten trailers <svg><use href="#arrow"/></svg></a></div>
 <div class="films">
+<a href="rimefall.html" data-film="rimefall"><div><img src="rimefall.jpg" loading="lazy" alt=""><svg><use href="#play"/></svg><small>0:45</small></div>Rimefall Range</a>
 <a href="field-kit.html" data-film="field-kit"><div><img src="field-kit.jpg" loading="lazy" alt=""><svg><use href="#play"/></svg><small>1:05</small></div>Field Kit</a>
 <a href="workshop.html" data-film="workshop"><div><img src="workshop.jpg" loading="lazy" alt=""><svg><use href="#play"/></svg><small>1:08</small></div>The Workshop</a>
-<a href="trailers.html" data-film="giants"><div><img src="assets/field.webp" loading="lazy" alt=""><svg><use href="#play"/></svg><small>3:00</small></div>Giants of Hollow Basin</a>
 </div></section>
 <section id="faq" class="dark"><div class="wrap section split"><div><div class="label">Playtest</div><h2>Before you deploy</h2></div>
 <div class="questions">
 <details open><summary>How do I start playing?</summary><p>Download the free Windows x64 playtest, extract the entire ZIP into a folder and open <strong>Aftermath-Extraction.exe</strong>. Keep the game files together. The title screen will offer updates as they become available.</p></details>
 <details><summary>Can I play with friends?</summary><p>Yes. Choose Private Squad in the commons, select the exact squad size and pick Host Online. Share the code privately. Friends enter it under Private Squad, choose Join Squad and ready up. Everyone needs the same game version.</p></details>
 <details><summary>What happens to our loot?</summary><p>Squadmates share one supply of loot. When you take an item, it leaves the container for everyone. Each player extracts separately. Gear you bring back stays in your backpack until you stash or sell it.</p></details>
+<details><summary>How do I start a Fieldwork quest?</summary><p>Open Quests in the shelter and choose Fieldwork. Each trader offers a job after 2, 4, 6 and 8 completed jobs for that trader. You can have two active jobs per trader. <a href="fieldwork.html" class="notes">Browse all 20 Fieldwork jobs</a>.</p></details>
+<details><summary>How do I get out of a raid?</summary><p>Call a lift, step inside and send it down. It leaves automatically after 30 seconds. Once time runs out, each lift has one last trip. A hatch key opens a faster exit marked H for up to four players in 30 seconds.</p></details>
 <details><summary>Is there PvP?</summary><p>The playtest is PvE. You can raid alone or with up to three friends. Friendly fire is off.</p></details>
 <details><summary>Where can I see what changed?</summary><p>Read the <a class="notes" href="https://github.com/darkmage1000/Aftermath-Extraction-Builds/releases/latest">latest playtest notes</a> for new features, fixes and update instructions.</p></details>
 </div></div></section>
 <section id="install" class="wrap enlist"><h2>Join the playtest</h2><a class="cta" data-download href="https://github.com/darkmage1000/Aftermath-Extraction-Builds/releases/latest"><svg><use href="#win"/></svg>Download for PC</a></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#home"><img src="assets/mark.svg" width="44" height="40" alt=""><span>AFTERMATH<small>EXTRACTION</small></span></a><span>Windows PC &nbsp; / &nbsp; Public playtest &nbsp; <b data-version>v0.2.14</b></span><a class="link" href="#home">Back to top <svg><use href="#arrow"/></svg></a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="assets/mark.svg" width="44" height="40" alt=""><span>AFTERMATH<small>EXTRACTION</small></span></a><span>Windows PC &nbsp; / &nbsp; Public playtest &nbsp; <b data-version>v0.2.15</b></span><a class="link" href="#faq">FAQ</a><a class="link" href="#home">Back to top <svg><use href="#arrow"/></svg></a></div></footer>
 <dialog aria-label="Game information"><button class="x" aria-label="Close"><svg><use href="#close"/></svg></button><div id="panel"></div></dialog>
 </body></html>

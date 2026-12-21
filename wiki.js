@@ -125,7 +125,7 @@ function inspect(){
   showDetail();
 }
 async function start(){
-  const data=await (await fetch('items.json')).json();
+  const data=await (await fetch('items.json?v=215')).json();
   recipes=data.recipes;items=data.items;byId=new Map(items.map(i=>[i.id,i]));
   for(const i of items)i.search=[i.name,category(i),i.source,i.detail,rarities[i.tier],i.unlock,
     i.gun?byId.get(i.gun.ammo).name:'',...i.quests.map(q=>q.title+' '+q.who+' '+q.task),...i.rewards].join(' ').toLowerCase();

@@ -32,7 +32,7 @@ function highlight(){
 addEventListener('scroll',highlight,{passive:true});
 highlight();
 
-const scenes=['invasion','hollow','works'];
+const scenes=['invasion','skywatch','bellwater','hollow','works'];
 let current=0;
 one('#segments').innerHTML=scenes.map((_,i)=>i?'<i></i>':'<i class="active"></i>').join('');
 function changeScene(delta){
@@ -65,18 +65,20 @@ modal.addEventListener('close',()=>{
 });
 const maps=[
   {name:'Hollow Basin',setting:'Surface',images:[['hollow','Hollow Basin streets'],['city','Impact Site skyline'],['gym','North High basketball court'],['ward','Orchid Ward reception']],description:'Search the clinics, garages and shops on the edge of the city. A drawer left open tells you someone got there first. Check inside anyway. They may have left something behind.',film:'renewal'},
-  {name:'Cinder Works',setting:'Interior',images:[['works','Furnace hall'],['reactor','Reactor core'],['press','Industrial assembly line'],['gatehound','Gatehound on the factory floor']],description:'Climb from production lines to the catwalks above the furnaces. Listen for Gatehounds on the floor and watch the rafters for Dartsilk and Bellwing flyers.',film:'cinder'}
+  {name:'Cinder Works',setting:'Interior',images:[['works','Furnace hall'],['office','Ground-floor office'],['repair','Repair bay'],['breakroom','Mezzanine breakroom'],['storage','Upper storage room']],description:'Search the offices and repair bays on the factory floor, then head up to the breakrooms and storage rooms. Watch the rafters for Dartsilks and Bellwings.',film:'cinder'},
+  {name:'Bellwater Docks',setting:'Waterfront',images:[['bellwater','Dry Dock 6'],['ferry','West Ferry'],['surge','Storm Surge'],['shipbreaker','The Shipbreaker']],description:'Raise the salvage shutter in Standard or Storm Surge. For a bigger fight, bring a squad to the Shipbreaker operation and target its plated legs. The winch job requires a regular or storm raid.',film:'field-kit'},
+  {name:'Rimefall Range',setting:'Highlands',images:[['skywatch','Skywatch'],['ridge','The Saddle'],['dynamo','West Dynamo'],['redcut','Red Cut'],['ridgefight','Spirejaw near Red Cut']],description:'You have 25 minutes before the swarm. Cross the trails between 29 roaming packs, restore power at West Dynamo, restart the crushers at Red Cut or align the dish at Skywatch. Four lifts serve the outer ridges.',film:'rimefall'}
 ];
 all('[data-map]').forEach(button=>button.onclick=()=>{
   const map=maps[button.dataset.map];
-  openPanel('<div class="cycle"><img alt=""><button aria-label="Previous screenshot">'+icon('next')+'</button><button aria-label="Next screenshot">'+icon('next')+'</button></div><div class="info"><div class="label" aria-live="polite"></div><h2>'+map.name+'</h2><p>'+map.description+'</p><a class="link" href="'+map.film+'.html">Watch gameplay '+icon('arrow')+'</a></div>',map.name);
+  openPanel('<div class="cycle"><img alt=""><button aria-label="Previous screenshot">'+icon('next')+'</button><button aria-label="Next screenshot">'+icon('next')+'</button></div><div class="info"><div class="label" aria-live="polite"></div><h2>'+map.name+'</h2><p>'+map.description+'</p><a class="link" href="'+map.film+'.html">Watch gameplay '+icon('arrow')+'</a><a class="link" href="fieldwork.html?map='+button.dataset.map+'">View five quests '+icon('arrow')+'</a></div>',map.name);
   let i=0;
   const show=delta=>{
     i=(i+delta+map.images.length)%map.images.length;
     const [id,where]=map.images[i];
     one('.cycle img').src='assets/'+id+'.webp';
     one('.cycle img').alt=where;
-    one('.info .label').textContent='0'+(i+1)+' / 04   ·   '+where;
+    one('.info .label').textContent='0'+(i+1)+' / 0'+map.images.length+'   ·   '+where;
   };
   show(0);
   all('.cycle button').forEach((b,n)=>b.onclick=()=>show(n?1:-1));
@@ -84,7 +86,8 @@ all('[data-map]').forEach(button=>button.onclick=()=>{
 const giants=[
   ['Drumback','Ground slam',one('.portrait p').textContent],
   ['Spirejaw','Ranged volley','Watch the pods above its shoulders. Break them to cut down the number of projectiles it can fire in a volley.'],
-  ['Veilray','Diving rush','Move sideways when it lines up a dive. Hit the broad fins to weaken the next pass, or aim for the soft tissue underneath.']
+  ['Veilray','Diving rush','Move sideways when it lines up a dive. Hit the broad fins to weaken the next pass, or aim for the soft tissue underneath.'],
+  ['Shipbreaker','Bellwater raid boss','Choose Shipbreaker at the docks. Have one player activate the south winch twice within nine seconds. Break a leg plate and focus fire on the exposed joint to sever it for loot.']
 ];
 all('[data-beast]').forEach(button=>button.onclick=()=>{
   const [name,attack,tip]=giants[button.dataset.beast];
@@ -94,7 +97,7 @@ all('[data-beast]').forEach(button=>button.onclick=()=>{
   one('.portrait h3').textContent=attack;
   one('.portrait p').textContent=tip;
 });
-const movies={'field-kit':'Field Kit',workshop:'The Workshop',giants:'Giants of Hollow Basin',renewal:'Search as You Go',cinder:'Cinder Works'};
+const movies={rimefall:"Rimefall Range",'field-kit':'Field Kit',workshop:'The Workshop',giants:'Giants of Hollow Basin',renewal:'Search as You Go',cinder:'Cinder Works'};
 for(const link of all('[data-film]'))link.onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();
