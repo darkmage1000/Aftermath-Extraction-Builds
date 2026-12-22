@@ -187,7 +187,7 @@ async function load(id,initial=false){
  $('help').textContent='Loading map…';
  try{
   if(!datasets[id]){
-   const r=await fetch('atlas/'+id+'.json?v=217');if(!r.ok)throw Error('Map unavailable');datasets[id]=await r.json();
+   const r=await fetch('atlas/'+id+'.json?v=218');if(!r.ok)throw Error('Map unavailable');datasets[id]=await r.json();
   }
   if(seq!==job)return;
   data=datasets[id];slug=id;mapID=i;
