@@ -116,6 +116,7 @@ function result(p){
 const notes={
  lift:'Call the lift and step inside. Send it down or wait 30 seconds. After the raid timer expires, each lift has one final trip.',
  hatch:'Use an escape hatch key for instant extraction. Once opened, the hatch allows four players through within 30 seconds.',
+ manual:'Optional trigger. The same scout can use the winch twice within nine seconds to wake Shipbreaker from cover.',
  winch:'Raise the shutter here to reach the salvage cage south of Dry Dock 6.',
  P1:'Carry two power cells to the door, one at a time. Their hiding places change each raid.',
  P2:'Read the sequence at the door first, then activate the three nearby controls in order. Their positions change each raid.',
@@ -124,7 +125,7 @@ const notes={
  wall:'Check nearby walls and overhead surfaces for an ambush.',
  giant:'Giant territory. Look for the armored creature near this location. It can move away during the raid.',
  pack:'Roaming pack route. This marker shows the center of the patrol area. The pack moves along the trail.',
- boss:'Shipbreaker operation only. Have the same player use the south winch twice within nine seconds to start the fight.',
+ boss:'Shipbreaker operation only. A clear view within 176 m or a direct hit wakes Shipbreaker. Stay behind solid cover to avoid starting the fight. The south winch also works.',
  random:'Possible weapon case, ammo tin or security vault. Each district rolls four of eight sites per raid. Two get weapon cases, one gets ammo and one gets a vault.',
  purser:'Inside the purser’s room during Storm Surge. The gate opens after the first surge, five minutes into the raid.',
  shutter:'Inside the salvage cage. Operate the winch south of Dry Dock 6 to raise the shutter.'
@@ -186,7 +187,7 @@ async function load(id,initial=false){
  $('help').textContent='Loading map…';
  try{
   if(!datasets[id]){
-   const r=await fetch('atlas/'+id+'.json?v=215');if(!r.ok)throw Error('Map unavailable');datasets[id]=await r.json();
+   const r=await fetch('atlas/'+id+'.json?v=217');if(!r.ok)throw Error('Map unavailable');datasets[id]=await r.json();
   }
   if(seq!==job)return;
   data=datasets[id];slug=id;mapID=i;
