@@ -82,7 +82,7 @@ function refresh(fitView=false){
  visible=ops().filter(p=>enabled.has(p.k)&&
   (!area||p.zone===+area)&&(!f||p.f===+f)&&
   (!(p.k==='loot'||p.k==='monster')||!$(p.k).value||$(p.k).value===p.label||
-    (special(p)&&['Ammo tin','Weapon case','Security vault'].includes($('loot').value)))&&
+    (special(p)&&['Parts case','Weapon case','Security vault'].includes($('loot').value)))&&
   words.every(w=>p.text.includes(w)));
  for(const btn of $('layers').children)btn.setAttribute('aria-pressed',!btn.disabled&&enabled.has(btn.dataset.kind));
  $('total').textContent=visible.length+' location'+(visible.length===1?'':'s');
@@ -126,7 +126,7 @@ const notes={
  giant:'Giant territory. Look for the armored creature near this location. It can move away during the raid.',
  pack:'Roaming pack route. This marker shows the center of the patrol area. The pack moves along the trail.',
  boss:'Shipbreaker operation only. A clear view within 176 m or a direct hit wakes Shipbreaker. Stay behind solid cover to avoid starting the fight. The south winch also works.',
- random:'Possible weapon case, ammo tin or security vault. Each district rolls four of eight sites per raid. Two get weapon cases, one gets ammo and one gets a vault.',
+ random:'Possible weapon case, parts case or security vault. Each district rolls four of eight sites per raid. Two get weapon cases, one gets a parts case and one gets a vault.',
  purser:'Inside the purser’s room during Storm Surge. The gate opens after the first surge, five minutes into the raid.',
  shutter:'Inside the salvage cage. Operate the winch south of Dry Dock 6 to raise the shutter.'
 };
@@ -137,6 +137,7 @@ function info(p){
   const r=points.find(r=>r.code===p.code&&['locked','puzzle'].includes(r.k));
   return 'Inside '+(r?r.label:p.code)+'. '+(r?.k==='locked'?'Bring its matching key.':'Solve the puzzle at the door first.');
  }
+ if(p.label==='Parts case')return 'Look for a hex nut on the case. Find scrap, wire or resin, sometimes with cloth.';
  if(p.label==='Dock resupply')return 'Shipbreaker supply cabinet with 90 medium, 45 heavy and one explosive round.';
  return notes[p.info]||notes[p.k]||(p.label==='Weapon case'?'Contains a weapon. Model and tier vary each raid.':'Search this container for loot. Contents vary by raid.');
 }
@@ -187,7 +188,7 @@ async function load(id,initial=false){
  $('help').textContent='Loading map…';
  try{
   if(!datasets[id]){
-   const r=await fetch('atlas/'+id+'.json?v=218');if(!r.ok)throw Error('Map unavailable');datasets[id]=await r.json();
+   const r=await fetch('atlas/'+id+'.json?v=220');if(!r.ok)throw Error('Map unavailable');datasets[id]=await r.json();
   }
   if(seq!==job)return;
   data=datasets[id];slug=id;mapID=i;
@@ -202,7 +203,7 @@ async function load(id,initial=false){
   points=data.points.map(([k,label,x,z,f,zone,code,info,item,room,mask],idx)=>{
    const p={k,label,x,z,f,zone,code,info,item,room,mask,id:idx};
    const hint=({lift:'extract exit elevator',hatch:'extract key',puzzle:'puzzle door vault',locked:'key locked door',monster:'monster',loot:'loot'})[k];
-   p.text=[label,locationText(p),hint,code,info,special(p)?'ammo tin weapon case security vault':''].join(' ').toLowerCase();
+   p.text=[label,locationText(p),hint,code,info,special(p)?'parts case weapon case security vault':''].join(' ').toLowerCase();
    return p;
   });
   points.sort((a,b)=>priority(a)-priority(b)||a.zone-b.zone||a.f-b.f||a.label.localeCompare(b.label));
