@@ -201,3 +201,53 @@ dialog.compact{width:min(535px,93%)}
 @media(max-width:680px){.job-call{align-items:flex-start;flex-direction:column;gap:16px;padding:22px}.caption{font-size:clamp(26px,7.8vw,38px)}.actions .cta.outline{font-size:clamp(12px,3.35vw,16px);letter-spacing:.7px;gap:6px;padding-inline:4px}.info .link{margin-top:14px}}
 
 .atlas-enter{width:fit-content;margin:-6px 0 24px}.atlas-enter:hover{color:white}.map-actions{display:flex;flex-wrap:wrap;gap:0 24px}
+
+/* Android field test */
+.android-call{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;font:700 17px/1.15 var(--normal);letter-spacing:1.45px;text-transform:uppercase;color:var(--fg);text-shadow:0 1px 5px #000}
+.android-call svg{color:var(--hot)}
+.android-call svg:last-child{transition:transform .2s}
+.android-call:hover svg:last-child{transform:translateX(5px)}
+.android-call:hover{color:var(--hot)}
+#android{background:radial-gradient(ellipse at 78% 40%,#243a3c99,transparent 59%),linear-gradient(110deg,#181b1d,#0c1011);border-bottom:1px solid var(--line)}
+.mobile-showcase{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.43fr);align-items:start;column-gap:6%;row-gap:18px}
+.mobile-intro{align-self:end}
+.mobile-intro h2{font-size:clamp(42px,4.1vw,72px)}
+.mobile-intro h2 span{color:var(--hot)}
+.mobile-intro p{margin-top:20px;color:#ecefec;font-size:clamp(17px,1.28vw,20px);line-height:1.5}
+.mobile-gallery{grid-column:2;grid-row:1 / 3;margin:0;align-self:center;min-width:0}
+#mobile-shot{position:relative;display:block;isolation:isolate;border:2px solid #6c7d7e;border-radius:7% / 15%;box-shadow:0 23px 44px -19px #000,0 0 0 2px #060808,inset 0 0 0 2px #262c30;background:#050707;padding:1.35%;cursor:zoom-in}
+#mobile-shot:before{content:"";position:absolute;top:-6px;left:19%;height:4px;width:13%;background:#697171;box-shadow:0 -1px 0 #909798;border-radius:2px 2px 0 0}
+#mobile-shot img{width:100%;height:auto;aspect-ratio:13/6;border-radius:5.9% / 12.8%}
+.mobile-picker{display:flex;gap:6px;margin-top:25px}
+.mobile-picker a{flex:1;display:grid;place-items:center;min-height:46px;color:#c8cecd;background:#ffffff08;border-bottom:2px solid var(--line);font:700 17px/1 var(--normal);letter-spacing:1.5px;text-transform:uppercase}
+.mobile-picker a:hover{background:#ffffff14;color:white}
+.mobile-picker a[aria-current]{border-color:var(--hot);background:#ff682c17;color:#ff8955}
+.mobile-gallery figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-size:14px;color:#c5ccce}
+.mobile-gallery .link{font-size:14px;min-height:40px}
+.mobile-gallery .link svg{transform:rotate(-45deg);width:17px}
+.mobile-results dl{display:flex;justify-content:space-between;max-width:445px;margin:22px 0 15px;border-top:1px solid var(--line);padding-top:19px;gap:10px}
+.mobile-results dl div{display:flex;flex-direction:column-reverse;gap:7px}
+.mobile-results dt{font:700 14px/1.1 var(--normal);letter-spacing:1.1px;color:#c4cecd;text-transform:uppercase}
+.mobile-results dd{margin:0;font:400 clamp(33px,2.9vw,46px)/1 var(--display)}
+.mobile-source{font-size:14px;line-height:1.55;color:#aebbbb}
+.mobile-access{margin-top:17px;font-size:16px;color:var(--fg)}
+.mobile-access a{display:inline-block;margin-left:3px;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:881px) and (max-width:1279px){#nav{gap:clamp(8px,1.25vw,16px)}#nav a{letter-spacing:.55px;font-size:clamp(13px,1.28vw,15px)}}
+@media(max-width:1000px){
+  .mobile-showcase{display:flex;flex-direction:column;gap:25px;max-width:760px}
+  .mobile-intro,.mobile-gallery{align-self:stretch}
+  .mobile-intro p{margin-top:14px}
+  .mobile-results{width:100%}
+  .mobile-results dl{max-width:510px}
+}
+@media(max-width:680px){
+  .android-call{margin-top:8px;font-size:15px;gap:8px}
+  .mobile-intro h2{font-size:clamp(35px,11vw,48px)}
+  .mobile-picker{gap:3px;margin-top:17px}
+  .mobile-picker a{font-size:15px;letter-spacing:1px}
+  .mobile-results dt{font-size:13px;letter-spacing:.6px}
+  .mobile-gallery figcaption{font-size:13px}
+  .mobile-access a{margin-left:0}
+  .mobile-showcase{gap:22px}
+  .mobile-results dl{margin-top:15px}
+}

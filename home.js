@@ -134,3 +134,24 @@ fetch('https://api.github.com/repos/'+repo+'/releases/latest',{credentials:'omit
      syncRelease();
    }
  }).catch(()=>{});
+
+// Preserve ordinary links to the full captures for visitors without JavaScript.
+const phoneShot=one('#mobile-shot');
+const phoneImage=one('#mobile-shot img');
+const phoneViews=all('.mobile-picker a');
+const phoneAlt=phoneImage.alt;
+function selectPhoneView(view){
+  phoneViews.forEach(link=>{
+    if(link===view)link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  });
+  phoneShot.href=one('.mobile-gallery figcaption a').href=phoneImage.src=view.href;
+  phoneShot.setAttribute('aria-label','Open '+view.textContent.toLowerCase()+' screenshot at full size in a new tab');
+  phoneImage.alt=view.dataset.alt||phoneAlt;
+  one('.mobile-gallery figcaption span').textContent=view.dataset.caption;
+}
+phoneViews.forEach(view=>view.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  selectPhoneView(view);
+}));
