@@ -84,7 +84,7 @@ all('[data-map]').forEach(button=>button.onclick=()=>{
   all('.cycle button').forEach((b,n)=>b.onclick=()=>show(n?1:-1));
 });
 const giants=[
-  ['Drumback','Ground slam',one('.portrait p').textContent],
+  ['Drumback','Slam and ranged shot',one('.portrait p').textContent],
   ['Spirejaw','Ranged volley','Watch the pods above its shoulders. Break them to cut down the number of projectiles it can fire in a volley.'],
   ['Veilray','Diving rush','Move sideways when it lines up a dive. Hit the broad fins to weaken the next pass, or aim for the soft tissue underneath.'],
   ['Shipbreaker','Bellwater raid boss','Choose Shipbreaker at the docks. Shipbreaker wakes when a scout has a clear view within 176 m or lands a direct hit. The south winch is optional. Break a leg plate and focus fire on the exposed joint to sever it for loot.']
