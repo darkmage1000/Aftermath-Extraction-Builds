@@ -2,9 +2,17 @@
 
 **[Get the latest Windows playtest](https://github.com/darkmage1000/Aftermath-Extraction-Builds/releases/latest)**
 
+**[Download for Android](https://darkmage1000.github.io/Aftermath-Extraction-Builds/#android)** · [Android build 2 on GitHub](https://github.com/darkmage1000/Aftermath-Extraction-Builds/releases/tag/android-2)
+
 Head into Hollow Basin or Cinder Works solo or in a private PvE squad of two to four. Gather supplies and make it back to the underground.
 
-## Install
+## Install on Android
+
+Open **Aftermath-Extraction.apk** on an Android 9+ ARM64 phone. If you have the original preview, choose **Update** and keep the app installed to protect your save.
+
+Future builds appear on the title screen. Choose **Download**, then **Install**. Allow installs from Aftermath if prompted, return to the game and confirm the installation in Android. A matching build uses a smaller patch when one is available.
+
+## Install on Windows
 
 1. Under **Assets**, choose the ZIP ending in **Windows-x64.zip**. The game reads the `.files.json` index automatically. You can skip that file and the source code archives.
 2. Extract the whole ZIP to a new folder. Run **Aftermath-Extraction.exe** inside it.
