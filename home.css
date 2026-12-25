@@ -251,3 +251,8 @@ dialog.compact{width:min(535px,93%)}
   .mobile-showcase{gap:22px}
   .mobile-results dl{margin-top:15px}
 }
+
+.apk-actions{display:grid;justify-items:start;gap:10px;margin:20px 0 6px}
+.apk-actions .cta{max-width:100%;padding-inline:18px;font-size:clamp(15px,3.9vw,18px);letter-spacing:.8px}
+.apk-actions small{font:14px/1.5 var(--normal);color:#c6cdd0}
+#android-help{scroll-margin-top:92px}

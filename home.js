@@ -155,3 +155,19 @@ phoneViews.forEach(view=>view.addEventListener('click',event=>{
   event.preventDefault();
   selectPhoneView(view);
 }));
+
+function androidHelp(){
+  if(location.hash==='#android-help')one('#android-help').open=true;
+}
+androidHelp();
+window.addEventListener('hashchange',androidHelp);
+// Use the same channel as the APK. The static download works without JavaScript.
+fetch('android.json',{cache:'no-cache',credentials:'omit'}).then(r=>{
+  if(r.ok)return r.json();
+}).then(a=>{
+  if(!a || a.format!==1 || a.package!=='com.darkmage1000.aftermathextraction' ||
+     !Number.isSafeInteger(a.code) || a.code<2 || !Number.isSafeInteger(a.size) || a.size<=0)return;
+  one('[data-apk]').href='https://github.com/'+repo+'/releases/download/android-'+a.code+'/Aftermath-Extraction.apk';
+  one('[data-apk-code]').textContent=a.code;
+  one('[data-apk-size]').textContent=Math.ceil(a.size/1000000)+' MB';
+}).catch(()=>{});
